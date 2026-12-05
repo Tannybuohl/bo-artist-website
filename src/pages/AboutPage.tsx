@@ -73,7 +73,7 @@ export function AboutPage() {
                 </li>
                 <li className="flex items-center justify-between py-2">
                   <span className="text-[#9F948C]">Total Plays</span>
-                  <span className="text-white font-bold">3,709+</span>
+                  <span className="text-white font-bold">3,709</span>
                 </li>
               </ul>
             </div>
