@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Track } from '../data/tracks';
-import { Play, Calendar, Clock, ExternalLink } from 'lucide-react';
+import { Calendar, Clock, ExternalLink } from 'lucide-react';
 
 interface TrackCardProps {
   track: Track;
 }
 
 export function TrackCard({ track }: TrackCardProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
   const [coverImg, setCoverImg] = useState<string>(
     'https://bl-prod-images.azureedge.net/v1.0/users/ef043605-0064-4beb-9606-ac3670c2a506/'
   );
@@ -32,7 +31,7 @@ export function TrackCard({ track }: TrackCardProps) {
           }
         }
       } catch (err) {
-        // Fallback to Azure Edge user profile image / cover if CORS or network blocks
+        // Fallback to Azure Edge image
       }
     }
     fetchCover();
@@ -64,6 +63,15 @@ export function TrackCard({ track }: TrackCardProps) {
                 <Calendar size={11} className="text-[#8E1F2F]" />
                 {track.date}
               </span>
+              <a
+                href="https://www.bandlab.com/trappy_bo"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#9F948C] hover:text-white transition-colors"
+                title="Open on BandLab"
+              >
+                <ExternalLink size={14} />
+              </a>
             </div>
             <h3 className="font-['Bebas_Neue'] text-2xl text-white tracking-wide group-hover:text-[#8E1F2F] transition-colors line-clamp-1">
               {track.title}
@@ -78,7 +86,6 @@ export function TrackCard({ track }: TrackCardProps) {
         <div className="flex items-center justify-between text-xs font-['Space_Mono'] text-[#9F948C] mb-4 pb-3 border-b border-[#362F29]">
           {track.plays !== null ? (
             <span className="flex items-center gap-1">
-              <Play size={12} className="text-[#8E1F2F]" />
               {track.plays.toLocaleString()} plays
             </span>
           ) : (
@@ -91,46 +98,20 @@ export function TrackCard({ track }: TrackCardProps) {
         </div>
       </div>
 
-      {/* BandLab Embed Player or Play Toggle */}
-      <div className="mt-auto">
-        {isPlaying ? (
-          <div className="w-full rounded-[4px] overflow-hidden border border-[#362F29] bg-[#0D0B0B]">
-            <iframe
-              src={`https://www.bandlab.com/embed/?id=${track.revisionId}`}
-              width="100%"
-              height="120"
-              frameBorder="0"
-              allow="encrypted-media"
-              title={track.title}
-              className="w-full"
-            />
-            <button
-              onClick={() => setIsPlaying(false)}
-              className="w-full py-1.5 bg-[#362F29] hover:bg-[#8E1F2F] text-white font-['Space_Mono'] text-[10px] tracking-widest uppercase transition-colors"
-            >
-              Close Player
-            </button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsPlaying(true)}
-              className="flex-1 py-2.5 bg-[#8E1F2F] hover:bg-[#8E1F2F]/80 text-white font-['Space_Mono'] text-xs tracking-wider rounded-[4px] flex items-center justify-center gap-2 transition-all group-hover:shadow-md"
-            >
-              <Play size={14} className="fill-white" />
-              <span>PLAY TRACK</span>
-            </button>
-            <a
-              href={`https://www.bandlab.com/trappy_bo`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 bg-[#0D0B0B] border border-[#362F29] hover:border-[#8E1F2F] text-[#9F948C] hover:text-white rounded-[4px] transition-colors"
-              title="Open on BandLab"
-            >
-              <ExternalLink size={16} />
-            </a>
-          </div>
-        )}
+      {/* INLINE BANDLAB EMBED PLAYER */}
+      <div className="mt-auto pt-2">
+        <div className="w-full rounded-[4px] overflow-hidden border border-[#362F29] bg-[#0D0B0B]">
+          <iframe
+            src={`https://www.bandlab.com/embed/?id=${track.revisionId}`}
+            width="100%"
+            height="120"
+            frameBorder="0"
+            allow="encrypted-media"
+            loading="lazy"
+            title={track.title}
+            className="w-full"
+          />
+        </div>
       </div>
     </div>
   );
