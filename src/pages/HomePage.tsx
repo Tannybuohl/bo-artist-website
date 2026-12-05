@@ -63,7 +63,7 @@ export function HomePage() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between text-xs font-['Space_Mono'] text-[#9F948C]">
                     <span>{featuredTrack.date}</span>
-                    <span className="text-[#8E1F2F] font-bold">1.2K+ PLAYS</span>
+                    <span className="text-[#8E1F2F] font-bold">1.2K PLAYS</span>
                   </div>
                   <h3 className="font-['Bebas_Neue'] text-4xl text-white tracking-wide">
                     {featuredTrack.title}
