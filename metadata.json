@@ -1,0 +1,6 @@
+{
+  "name": "Bo - Trappy Bo Official Artist Website",
+  "description": "Official artist website for Bo (Trappy Bo), hip-hop vocalist from Hammond, Louisiana, USA. BandLab @trappy_bo, TikTok @trappy_bo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
